@@ -77,9 +77,9 @@ The default playbook runs the offline create example with `changed=0`. Override
 Ansible `--check` skips the CLI task; use the explicit offline plan command to
 inspect changes. The wrapper does not hide an API mutation in check mode.
 
-The controller pin matches the source workflow's Ansible baseline for reproducible
-verification, not a claim that it is the newest release. Upgrade and retest the
-controller before adopting a different supported baseline.
+The optional Ansible controller requires Python 3.12+ and is pinned to Core
+2.21.7, including target Python 3.14 support for the Ubuntu 26.04 template profile.
+This is a separately tested portfolio baseline, not the company controller pin.
 
 ## Lifecycle behavior
 
@@ -120,7 +120,7 @@ The default companion entry point is offline and reports `changed=0`. Its exampl
 checksum is for synthetic test bytes, **not a downloadable Ubuntu image**.
 The separate guest playbook is disabled by default: it requires a single builder,
 expected machine ID, opt-in and exact `PREPARE-host` or `SEAL-host` confirmation.
-It prepares Ubuntu 24.04 cloud-init/OpenSSH/guest-agent packages and seals guest
+It prepares Ubuntu 26.04 cloud-init/OpenSSH/guest-agent packages and seals guest
 identity in a separate operation. See the [full template workflow](docs/golden-templates.md)
 for prerequisites, manual import/conversion, secret cleanup and recovery boundaries.
 

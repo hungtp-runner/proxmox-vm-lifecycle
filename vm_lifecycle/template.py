@@ -29,8 +29,8 @@ def validate_manifest(spec):
         label(spec[field])
     if spec['cloud_user'] == 'root' or len(spec['cloud_user']) > 32:
         raise LifecycleError('Use a non-root bootstrap account')
-    if spec['os'] != 'ubuntu-24.04':
-        raise LifecycleError('Only the Ubuntu 24.04 preparation profile is implemented')
+    if spec['os'] != 'ubuntu-26.04':
+        raise LifecycleError('Only the Ubuntu 26.04 preparation profile is implemented')
     if not isinstance(spec['image_sha256'], str) or not re.fullmatch(r'[0-9a-f]{64}', spec['image_sha256']):
         raise LifecycleError('A pinned SHA256 is required')
     return spec
@@ -40,6 +40,7 @@ def template_plan(spec):
     validate_manifest(spec)
     return {
         'vmid': spec['vmid'], 'name': spec['name'], 'node': spec['node'],
+        'os': spec['os'],
         'mode': 'offline', 'image_bytes_verified': False,
         'steps': ['verify-image-sha256', 'manually-import-cloud-image',
                   'boot-isolated-builder', 'prepare-guest', 'review-before-sealing',

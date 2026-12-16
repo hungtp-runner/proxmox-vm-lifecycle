@@ -1,2 +1,2 @@
-# Optional Ansible controller version, matching the source workflow baseline.
-ansible-core==2.17.14
+# Portfolio controller baseline with target Python 3.14 support for Ubuntu 26.04.
+ansible-core==2.21.7

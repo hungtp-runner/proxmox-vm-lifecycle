@@ -1,7 +1,7 @@
 # Golden-template preparation and lifecycle handoff
 
 This is a companion workflow in the lifecycle repository, not another copy of
-the provisioning engine. Scope: Ubuntu 24.04 cloud-image preparation, explicit
+the provisioning engine. Scope: Ubuntu 26.04 cloud-image preparation, explicit
 sealing, offline manifest/image checks and clone-evidence validation. Image
 download/import, VM construction, shutdown and conversion are **manual lab steps**.
 There is no automated end-to-end image builder or verified live deployment here.
@@ -30,6 +30,9 @@ The example manifest uses VMID 9000, matching `examples/create.json`. Its checks
 is for the synthetic bytes `synthetic-cloud-image\n`, **not an Ubuntu image**.
 Copy it into ignored `local/`, replace all lab-specific values, and pin the real
 image checksum obtained from an independently verified publisher manifest.
+For this profile use the official Ubuntu 26.04 (Resolute) **release** cloud-image
+directory, choosing the architecture supported by your lab CPUs. Record the
+dated build URL, image filename and verified SHA256 with your lab evidence.
 Do not treat a checksum downloaded alongside an untrusted image as provenance.
 Never put private keys, passwords or API tokens in the manifest.
 
@@ -52,12 +55,17 @@ storage, disk import/attachment and boot settings before changing anything.
 Do not interpret an arbitrary API error or missing permissions as VMID absence.
 This repo intentionally does not guess storage volume names after import.
 
-The builder needs a bootable Ubuntu 24.04 cloud image, a Proxmox cloud-init drive,
+The builder needs a bootable Ubuntu 26.04 cloud image, a Proxmox cloud-init drive,
 a working cloud-init datasource, a non-root bootstrap user/key, trusted SSH host
 keys, Python, sudo and the guest-agent channel enabled in Proxmox. Use `scsi0`
 for the OS disk if subsequent lifecycle disk growth is needed. Provision key
 access through Proxmox cloud-init, not by storing a password in this repository.
 Set CPU topology/hotplug separately for lifecycle resource-growth experiments.
+
+Use the portfolio's pinned Ansible Core 2.21.7 controller with Python 3.12+;
+Ubuntu 26.04's default target Python is 3.14. Do not reuse the former Core 2.17
+pin for this target. Test privilege escalation with the guest's installed sudo
+provider; this playbook does not replace sudo-rs or modify sudo/PAM policy.
 
 ## Prepare, then review
 
@@ -164,8 +172,9 @@ it does not enforce the guest-evidence check or make a complete readiness claim.
 ## Upstream references
 
 - [Proxmox cloud-init guide source](https://github.com/proxmox/pve-docs/blob/master/qm-cloud-init.adoc): guest image, cloud-init drive, per-clone SSH/network metadata.
-- [cloud-init 24.2 CLI](https://docs.cloud-init.io/en/24.2/reference/cli.html): clean state and machine ID before cloning.
-- [cloud-init 24.2 clean implementation](https://github.com/canonical/cloud-init/blob/24.2/cloudinit/cmd/clean.py): seed and generated-network cleanup flags.
+- [cloud-init CLI](https://docs.cloud-init.io/en/latest/reference/cli.html): clean state and machine ID before cloning; check installed CLI flags in the lab.
+- [Ubuntu 26.04 release cloud images](https://cloud-images.ubuntu.com/releases/resolute/release/): official image and signed checksum manifests; resolve a dated build rather than treating this moving alias as a pin.
+- [Ansible support matrix](https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html): Core 2.21 supports target Python 3.14.
 
 These references inform the workflow; they do not establish compatibility or
 successful deployment in your lab.

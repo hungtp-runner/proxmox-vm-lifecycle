@@ -38,7 +38,7 @@
           - ansible_virtualization_role == 'guest'
           - ansible_virtualization_type in ['kvm', 'qemu']
           - ansible_distribution == 'Ubuntu'
-          - ansible_distribution_version == '24.04'
+          - ansible_distribution_version == '26.04'
 
     - name: Wait for cloud-init with a bounded timeout
       ansible.builtin.command:

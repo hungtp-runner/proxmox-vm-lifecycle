@@ -2,8 +2,9 @@
 
 ## Verified offline
 
-Local verification on 2026-12-16: 56 tests passed (36 existing lifecycle checks,
-14 template checks, 6 real Ansible controller-only negative guard checks).
+Local verification on 2026-12-16 for the Ubuntu 26.04 profile: 57 tests passed
+(36 existing lifecycle checks, 15 template checks, 6 real Ansible controller-only
+negative guard checks), using Python 3.12.3 and Ansible Core 2.21.7.
 Guest prepare/seal tasks themselves were **not executed**.
 
 - Python 3.12 standard-library unit tests for validation, identity guards,
@@ -11,7 +12,7 @@ Guest prepare/seal tasks themselves were **not executed**.
 - An in-memory API double exercises create, resize, delete and failure paths,
   including partial create, protection changes and unresponsive shutdown.
 - All three example specs produce the documented offline plan.
-- Ansible Core 2.17.14 syntax check passes, and the default offline playbook
+- Ansible Core 2.21.7 syntax check passes, and the default offline playbook
   completes successfully with `changed=0`.
 - Template manifest planning does not start a process or connect to an API;
   actual local temporary image bytes are hashed, including mismatch/empty/link cases.
@@ -40,6 +41,9 @@ PATH="$PWD/.venv/bin:$PATH" .venv/bin/python -m unittest discover -s tests -v
 ```
 
 The optional Ansible environment must be installed first as described in README.
+Core 2.21 replaces the former 2.17 portfolio pin to support Ubuntu 26.04's
+target Python 3.14. The target interpreter and guest OS were not run in these
+local tests: controller compatibility is not live guest integration evidence.
 Without an Ansible binary on PATH, six guard tests explicitly skip rather than
 pretending to test guest safety. CI installs the controller before the test suite.
 

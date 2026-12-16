@@ -32,6 +32,10 @@ def evidence():
 
 
 class TemplateTests(unittest.TestCase):
+    def test_selected_profile_is_ubuntu_2604(self):
+        self.assertEqual(manifest()['os'], 'ubuntu-26.04')
+        self.assertEqual(template_plan(manifest())['os'], 'ubuntu-26.04')
+
     def test_plan_has_no_process_or_network_side_effects(self):
         with patch('subprocess.run', side_effect=AssertionError('process forbidden')), \
                 patch('socket.create_connection', side_effect=AssertionError('network forbidden')):
@@ -55,7 +59,8 @@ class TemplateTests(unittest.TestCase):
 
     def test_manifest_rejects_invalid_identity_and_profile(self):
         for field, value in [('vmid', True), ('vmid', 1), ('name', '../bad'), ('node', ''),
-                             ('os', 'rocky-9'), ('cloud_user', 'root'), ('cloud_user', 'a' * 33),
+                             ('os', 'rocky-9'), ('os', 'ubuntu-24.04'),
+                             ('cloud_user', 'root'), ('cloud_user', 'a' * 33),
                              ('image_sha256', 'latest')]:
             with self.subTest(field=field, value=value), self.assertRaises(LifecycleError):
                 validate_manifest(dict(manifest(), **{field: value}))
