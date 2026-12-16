@@ -1,0 +1,9 @@
+{
+  "action": "resize",
+  "vmid": 9101,
+  "node": "pve-lab",
+  "name": "lab-web-01",
+  "vcpus": 4,
+  "memory_mib": 4096,
+  "disk_gib": 40
+}

@@ -1,0 +1,14 @@
+{
+  "action": "create",
+  "vmid": 9101,
+  "node": "pve-lab",
+  "name": "lab-web-01",
+  "template_vmid": 9000,
+  "storage": "local-lvm",
+  "pool": "lab-pool",
+  "address": "192.0.2.10/24",
+  "gateway": "192.0.2.1",
+  "dns": "192.0.2.53",
+  "domain": "lab.example.com",
+  "cloud_user": "automation"
+}

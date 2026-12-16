@@ -1,0 +1,6 @@
+[project]
+name = "proxmox-vm-lifecycle"
+version = "0.1.0"
+description = "Offline lifecycle planning and explicit lab Proxmox operations"
+requires-python = ">=3.10"
+dependencies = []

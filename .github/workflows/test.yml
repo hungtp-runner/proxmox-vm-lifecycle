@@ -1,0 +1,19 @@
+name: Offline lifecycle checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m vm_lifecycle plan --spec examples/create.json --state examples/absent-state.json
+      - run: python -m vm_lifecycle plan --spec examples/resize.json --state examples/managed-state.json
+      - run: python -m vm_lifecycle plan --spec examples/delete.json --state examples/managed-state.json
+      - run: pip install -r requirements-ansible.txt
+      - run: ansible-playbook playbooks/lifecycle.yml --syntax-check
+      - run: ansible-playbook playbooks/lifecycle.yml

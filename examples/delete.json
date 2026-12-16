@@ -1,0 +1,6 @@
+{
+  "action": "delete",
+  "vmid": 9101,
+  "node": "pve-lab",
+  "name": "lab-web-01"
+}

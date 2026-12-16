@@ -1,0 +1,42 @@
+---
+- name: Plan or explicitly execute a lab VM lifecycle request
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    repo_root: "{{ playbook_dir | dirname }}"
+    lifecycle_mode: plan
+    lifecycle_allow_execute: false
+    spec_file: "{{ repo_root }}/examples/create.json"
+    state_file: "{{ repo_root }}/examples/absent-state.json"
+    lifecycle_confirmation: ''
+    lifecycle_python: python3
+  tasks:
+    - name: Validate runner mode and execute opt-in
+      ansible.builtin.assert:
+        that:
+          - lifecycle_mode in ['plan', 'live-plan', 'execute']
+          - lifecycle_mode != 'execute' or (lifecycle_allow_execute | bool)
+          - lifecycle_mode != 'execute' or (lifecycle_confirmation | length > 0)
+        fail_msg: Execute requires lifecycle_allow_execute=true and an exact ACTION-VMID confirmation.
+
+    - name: Build argument list without shell interpolation
+      ansible.builtin.set_fact:
+        lifecycle_argv: >-
+          {{ [lifecycle_python, '-m', 'vm_lifecycle', lifecycle_mode, '--spec', spec_file]
+             + (['--state', state_file] if lifecycle_mode == 'plan' else [])
+             + (['--confirm', lifecycle_confirmation] if lifecycle_mode == 'execute' else []) }}
+
+    - name: Run lifecycle command
+      ansible.builtin.command:
+        argv: "{{ lifecycle_argv }}"
+        chdir: "{{ repo_root }}"
+      register: lifecycle_result
+      changed_when: lifecycle_mode == 'execute' and (lifecycle_result.stdout | from_json).changed
+      # Do not treat Ansible --check as a network or mutation permission.
+      when: not ansible_check_mode
+
+    - name: Display lifecycle result
+      ansible.builtin.debug:
+        msg: "{{ lifecycle_result.stdout | from_json }}"
+      when: not ansible_check_mode
