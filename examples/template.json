@@ -1,0 +1,8 @@
+{
+  "vmid": 9000,
+  "name": "lab-ubuntu-2404-template",
+  "node": "pve-lab",
+  "os": "ubuntu-24.04",
+  "cloud_user": "automation",
+  "image_sha256": "216a490379a47fbd9056aa9a20887351cd1eb050710d1734455e3187275ff335"
+}

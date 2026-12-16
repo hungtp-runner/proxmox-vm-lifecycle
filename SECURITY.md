@@ -1,7 +1,7 @@
 # Security boundaries
 
 Use a dedicated lab and a privilege-separated token restricted to the intended
-templates, VMs and storage. Credentials are read only from the process environment;
+templates, VMs and storage. API credentials are read only from the process environment;
 config specs and examples never contain secrets. Protect the controller account,
 CA files and environment from other users. Do not commit `.env`, inventory exports,
 SSH keys, company playbooks, internal endpoints or service-account JSON.
@@ -23,3 +23,19 @@ guest-agent identity attestation or recovery service.
 
 This example has offline regression tests, not a production security assessment.
 Use sanitized reports with synthetic VM identities when reporting issues.
+
+## Guest template operations
+
+The template companion has a separate trust boundary from the API runner.
+`template-plan.yml` and the Python template CLI are offline. The optional guest
+playbook connects only after explicit controller guards; the selected guest must
+match the expected machine ID and supported OS/virtualization profile before
+writes. Root-capable guest SSH/sudo access is required. Confirmation and a
+preparation marker are operator safeguards, not authorization or Proxmox identity
+attestation. Do not bypass guards using task-start/tag tricks or untrusted variables.
+
+Sealing clears selected access/identity/network state; it is destructive and not
+atomic. Use only a disposable builder with console access. Neither a checksum nor
+supplied JSON clone evidence proves image provenance, absence of secrets, guest
+security or live readiness. Never clone a prepared image containing company
+accounts, bootstrap credentials, private SSH keys or directory enrollment state.
