@@ -1,10 +1,8 @@
-# Proxmox VM Lifecycle and Golden Templates
+# Proxmox VM Lifecycle
 
 A portable portfolio for planning and orchestrating **create, resize and delete**
 operations for lab QEMU VMs. Python owns the validation and API logic; an Ansible
 playbook provides a repeatable controller entry point using the same engine.
-An integrated golden-template companion adds image checks, guest preparation,
-explicit sealing and clone-evidence checks without duplicating the lifecycle core.
 
 The implementation adapts operational lifecycle practices into a smaller,
 independent lab example. It is not a full copy of a company provisioning stack.
@@ -14,9 +12,7 @@ Company repositories, inventory, credentials, scripts and history remain separat
 
 ```mermaid
 flowchart LR
-  Image[Verified cloud image] --> Builder[Prepare and seal disposable builder]
-  Builder --> Template[Manual conversion + two-clone checks]
-  Template --> Spec
+  Template[Existing prepared template] --> Spec
   Spec[JSON request] --> Validate[Validate identity and resources]
   Fixture[Observed-state fixture] --> Plan[Offline plan]
   Validate --> Plan
@@ -77,8 +73,7 @@ The default playbook runs the offline create example with `changed=0`. Override
 Ansible `--check` skips the CLI task; use the explicit offline plan command to
 inspect changes. The wrapper does not hide an API mutation in check mode.
 
-The optional Ansible controller requires Python 3.12+ and is pinned to Core
-2.21.7, including target Python 3.14 support for the Ubuntu 26.04 template profile.
+The optional Ansible controller requires Python 3.12+ and is pinned to Core 2.21.7.
 This is a separately tested portfolio baseline, not the company controller pin.
 
 ## Lifecycle behavior
@@ -109,25 +104,16 @@ See [lab setup](docs/lab-setup.md) before live API use, and
 The example execution path has not been tested against a real Proxmox cluster.
 [Verification evidence](docs/verification.md) lists exactly what was exercised.
 
-## Golden-template companion
+## Bring your own template
 
-```bash
-python3 -m vm_lifecycle.template plan --spec examples/template.json
-.venv/bin/ansible-playbook playbooks/template-plan.yml
-```
+This repository does not build or seal templates. Use any compatible, independently
+prepared cloud-init template and set `template_vmid` and `cloud_user` in the create
+spec. No guest OS release is hard-coded in the lifecycle API engine.
 
-The default companion entry point is offline and reports `changed=0`. Its example
-checksum is for synthetic test bytes, **not a downloadable Ubuntu image**.
-The separate guest playbook is disabled by default: it requires a single builder,
-expected machine ID, opt-in and exact `PREPARE-host` or `SEAL-host` confirmation.
-It prepares Ubuntu 26.04 cloud-init/OpenSSH/guest-agent packages and seals guest
-identity in a separate operation. See the [full template workflow](docs/golden-templates.md)
-for prerequisites, manual import/conversion, secret cleanup and recovery boundaries.
-
-The evidence checker rejects shared machine IDs/SSH host keys across the builder
-and at least two clones. It checks supplied records, not live guests. Python
-checks, offline Ansible and negative guest guards were exercised; actual guest
-preparation/sealing and cloning still require a dedicated lab.
+The separate [proxmox-golden-templates](https://github.com/hungtp-runner/proxmox-golden-templates)
+project offers Ubuntu 26.04 preparation/sealing and offline checks. It is optional:
+neither repository imports, installs or runs the other's code. Templates produced
+outside that project work too, provided they satisfy [lab prerequisites](docs/lab-setup.md).
 
 Automated image construction, guest filesystem growth, live SSH readiness, FreeIPA enrollment,
 AD groups/HBAC/sudo, expiration metadata and Google Sheets synchronization are

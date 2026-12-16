@@ -23,7 +23,7 @@ complete source Ansible/FreeIPA/AD pipeline.
 | Boundary | Initial portfolio implementation | Possible extension |
 | --- | --- | --- |
 | VM lifecycle | Clone/configure/start, resize, shutdown/delete | Formal saved-plan review and durable operation tracking |
-| Golden template | Offline manifest/image checks, guarded Ubuntu guest prepare/seal, supplied clone-record checks | Automated import/conversion, live clone validation and image provenance pipeline |
+| Golden template | Existing prepared cloud-init template prerequisite | Independent image/template workflow outside this repo |
 | Guest access | Prepared template prerequisite | SSH readiness, host-key enrollment, compliance checks |
 | Storage | Grow Proxmox `scsi0` volume only | Explicit guest partition/filesystem growth, with separate tests |
 | Identity | Same short name in spec and Proxmox cloud-init metadata | FreeIPA join, AD trust groups, HBAC and sudo verification |
@@ -31,11 +31,11 @@ complete source Ansible/FreeIPA/AD pipeline.
 | Inventory | Read current Proxmox API | Metadata store, sheet sync, archive and reconciliation |
 | Packaging | Python module and Ansible controller | Container image, dependency lock and signed image provenance |
 
-The [template companion](golden-templates.md) shares this repository because it
-produces the existing create operation's template prerequisite. It does not fork
-the API runner or silently add an image-build action to create/resize/delete.
-Node-side image import and conversion remain manual; a reviewed offline template
-plan is not authority to mutate a guest. Guest mode has separate confirmations.
+Template construction and sealing live in the independent optional
+[proxmox-golden-templates](https://github.com/hungtp-runner/proxmox-golden-templates)
+repository. There are no cross-repository imports or install dependencies.
+The handoff is an existing template VMID and compatible cloud-init/user/disk
+configuration; lifecycle create does not build an image or attest guest readiness.
 
 Do not infer those extension features from the source project's history. Each
 requires a separately tested adapter and integration evidence.

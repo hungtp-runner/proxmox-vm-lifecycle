@@ -1,2 +1,2 @@
-# Portfolio controller baseline with target Python 3.14 support for Ubuntu 26.04.
+# Independently tested optional portfolio controller baseline (Python 3.12+).
 ansible-core==2.21.7

@@ -8,9 +8,9 @@
   so allocation permissions can be scoped to the intended pool.
 - An unlocked cloud-init template prepared separately. It must already have the
   intended bootstrap user/key configuration, a valid cloud-init drive, bootable
-  disk and `scsi0` for disk growth. The optional [template companion](golden-templates.md)
-  helps prepare and seal an already bootable builder; image import and conversion
-  remain manual and have not been exercised against a live lab here.
+  disk and `scsi0` for disk growth. Prepare it with your own tooling or the optional
+  independent [proxmox-golden-templates](https://github.com/hungtp-runner/proxmox-golden-templates)
+  project. This repository does not import images or prepare/seal guests.
 - Sufficient CPU topology and compatible hotplug settings for the requested
   vCPU/RAM change. The tool verifies configuration, not guest hotplug behavior.
 - An assigned free IP, gateway and DNS on the guest network. Validation checks

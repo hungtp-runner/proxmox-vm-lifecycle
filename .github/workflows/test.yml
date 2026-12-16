@@ -15,9 +15,5 @@ jobs:
       - run: python -m vm_lifecycle plan --spec examples/create.json --state examples/absent-state.json
       - run: python -m vm_lifecycle plan --spec examples/resize.json --state examples/managed-state.json
       - run: python -m vm_lifecycle plan --spec examples/delete.json --state examples/managed-state.json
-      - run: python -m vm_lifecycle.template plan --spec examples/template.json
-      - run: ansible-playbook playbooks/template-plan.yml --syntax-check
-      - run: ansible-playbook playbooks/template-plan.yml
-      - run: ansible-playbook playbooks/template-guest.yml --syntax-check
       - run: ansible-playbook playbooks/lifecycle.yml --syntax-check
       - run: ansible-playbook playbooks/lifecycle.yml
