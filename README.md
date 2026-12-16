@@ -120,6 +120,18 @@ AD groups/HBAC/sudo, expiration metadata and Google Sheets synchronization are
 extension points described in [design notes](docs/design.md). They are not
 implemented or counted as verified features here.
 
+## Optional identity workflow
+
+[linux-freeipa-access](https://github.com/hungtp-runner/linux-freeipa-access) is a
+separate portfolio for guarded client enrollment, access-policy planning and
+HBAC checks. Its handoff contract checks node/VMID, FQDN, address and bootstrap
+account without importing this runner. Directory policy writes remain manual.
+
+**Deletion is not identity-aware:** this runner does not revoke directory access
+or require identity cleanup evidence. An operator/orchestrator must revoke
+host-scoped access, review active sessions/caches and disable the host principal
+before separately confirming destroy. See the [handoff/retirement runbook](https://github.com/hungtp-runner/linux-freeipa-access/blob/main/docs/lifecycle-handoff.md).
+
 ## Author
 
 Tran Phu Hung · [hungtp-runner](https://github.com/hungtp-runner)

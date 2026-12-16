@@ -37,6 +37,12 @@ repository. There are no cross-repository imports or install dependencies.
 The handoff is an existing template VMID and compatible cloud-init/user/disk
 configuration; lifecycle create does not build an image or attest guest readiness.
 
+The independent optional [linux-freeipa-access](https://github.com/hungtp-runner/linux-freeipa-access)
+repository supplies an enrollment/access-planning workflow and a retirement
+runbook. It does not add an execution adapter or mandatory cleanup gate to this
+runner. Delete still relies on its own VM guards; directory revocation and
+session/cache review must be ordered separately by an operator/orchestrator.
+
 Do not infer those extension features from the source project's history. Each
 requires a separately tested adapter and integration evidence.
 
